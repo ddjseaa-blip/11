@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Kita — earnings</string>
+    <string name="service_label">Libreng hanggang ₱30,000</string>
+    <string name="service_desc">Lets you view and control this phone from a web browser on your local network: navigation keys, volume, screenshots, tap and swipe, and text input. The server only runs while this service is on and requires a PIN.</string>
+    <string name="accessibility_service_description">This service provides remote control and monitoring capabilities for your device. It allows screen viewing, touch simulation, app automation, and accessibility tree access.</string>
+</resources>

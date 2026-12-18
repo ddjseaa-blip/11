@@ -1,0 +1,26 @@
+BUILD VERIFICATION — 2026-12-12 (FEATURE ADDITIONS)
+
+Source base: the user's supplied 4-main.zip.
+
+Implemented in this source archive:
+- Feature 6: independent target and switch, Accessibility node preview, selected-node tap, long-press and scroll commands.
+- Feature 1 configurable protected keyword list, stored per device in Firebase and synchronized to Android preferences.
+- Feature 1 checks only exposed, non-editable leaf labels while the Feature 1 AppPilot WebView Activity is visible. A match closes Feature 1 and returns to MainActivity. Editable nodes and entered form values are excluded. Page text and matched values are not uploaded.
+- Admin controls to edit/save Feature 1 protected keywords and view the latest generic protection status.
+- Launcher icon Hide request, on-device confirmation, notification permission requirement, persistent Restore icon notification action, and Admin Show request.
+- The launcher icon is hidden by disabling only the launcher alias; MainActivity and Accessibility service remain installed. If notifications are disabled or permission is denied, hiding is refused and the icon remains visible.
+- App version bumped to 1.4 / versionCode 5.
+- First-launch Accessibility disclosure screen remains in place.
+- Existing MainActivity MediaProjection prompt transition code was not modified.
+- Existing original local HTTPS/PIN controller, MediaProjection capture classes, cloud WebRTC source, and existing feature files were retained.
+
+Static validation performed:
+- AndroidManifest.xml and new notification vector XML parsed successfully.
+- Admin JavaScript module passed `node --check`.
+- Kotlin source parsing showed no Kotlin syntax errors in the changed files; full semantic compilation was not available without the Android/Gradle classpath.
+- ZIP integrity checked after packaging.
+
+Build/device status:
+- Android Gradle build was attempted, but Gradle 9.5.0 could not be downloaded because this environment could not resolve services.gradle.org.
+- No APK was produced here. No physical-device test was performed.
+- Run the repository GitHub Actions build and test both new flows on the Android phone before treating this as release-ready.

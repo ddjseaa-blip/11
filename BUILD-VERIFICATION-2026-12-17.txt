@@ -1,0 +1,17 @@
+Kita — earnings build verification
+Date: 2026-12-17
+
+Attempt 1:
+  ./gradlew clean assembleDebug --no-daemon --offline
+Result: FAILED before Gradle startup. Gradle wrapper attempted to download Gradle 9.5.0 from services.gradle.org; DNS lookup failed with java.net.UnknownHostException. The distribution is not cached locally.
+
+Attempt 2:
+  ./gradlew assembleRelease --no-daemon --offline
+Result: FAILED for the same wrapper distribution download / DNS reason.
+
+Static checks:
+  Admin inline ES module: node --check — PASS
+  admin/admin-config.example.js: node --check — PASS
+  Android XML: Python ElementTree parsed all 17 app/src/main XML files — PASS
+
+No APK was generated. Kotlin compilation, Android instrumentation, physical-device behavior, Firebase offline reconnection, TURN relay and live WebRTC restart remain unverified.

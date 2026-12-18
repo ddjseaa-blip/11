@@ -1,0 +1,23 @@
+Kita — earnings | 18 December 2026
+
+ADDED
+- Feature 8 safe, opt-in accessibility label summaries with package targeting, exclusions, Admin viewer/delete and bounded retention.
+- Feature 9 opt-in accessibility event metadata history with package targeting, Admin viewer/delete and bounded retention.
+- Feature 10 Admin installed-app inventory display, phone refresh command and copy-all action.
+
+RETAINED
+- Feature 7 task restore repair.
+- No automatic MediaProjection consent launch when Accessibility becomes enabled.
+- Existing local HTTPS/PIN server and Firebase AppPilot separation.
+
+CHECKS
+- Admin JavaScript syntax: PASS.
+- Admin config JavaScript syntax: PASS.
+- Android XML parse: PASS.
+- ZIP integrity: PASS.
+- Gradle build: NOT VERIFIED (Gradle distribution DNS/network unavailable).
+- Physical-device tests: NOT PERFORMED.
+
+NOT YET COMPLETE
+- Old native MainActivity screen replacement with Admin-configurable WebView.
+- Full offline outbox/multi-admin guarantee and full WebRTC/TURN recovery validation.

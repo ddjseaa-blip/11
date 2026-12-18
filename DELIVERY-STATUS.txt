@@ -1,0 +1,52 @@
+vitRemote AppPilot source update — 11 December 2026
+
+This archive is an updated SOURCE package, not a verified APK. The December 10 source tree and the December 11 user evidence were inspected before editing.
+
+Changes made in this source update:
+- MediaProjection capture no longer releases and recreates the VirtualDisplay whenever the H.264 encoder is reconfigured. The existing VirtualDisplay is resized and its Surface is replaced, consistent with Android 14+ MediaProjection session rules.
+- Added an ImageReader/JPEG fallback when H.264 encoder startup fails. Fallback is throttled to about 5 frames per second.
+- Added encoder-ready status and clearer capture startup/error notifications.
+- AppPilot device IDs are now deterministic from Android ID + package name, reducing duplicate stale records caused by reinstall-generated random IDs. Existing old random-ID records are not automatically deleted.
+- Admin online status now requires a recent heartbeat (under 90 seconds) rather than treating a missing lastSeen as online.
+- Added Firebase remote input controls in Admin: Back, Home, Recents, tap, long press, and directional swipes. Gestures are queued and their result waits for Android's Accessibility gesture callback. These gestures temporarily release and then restore Feature 4's physical touch shield.
+- Added a typed command sequence runner that waits for each device result before continuing. `OPEN WhatsApp` launches a matching installed app; subsequent Feature 2 interactions still require the active app to match Feature 2's selected package.
+- Added independent ON/OFF switches and Feature 5 target selection in Admin and Firebase/local settings.
+- Added Feature 5 accessible form-field detection and reviewed JSON bulk fill. It skips sensitive field names/password fields and never submits a form.
+- Replaced Device Owner/Lock Task Kiosk with an Accessibility-based Kiosk monitor. Admin has an independent Kiosk package selector and ON/OFF control; the service attempts to relaunch the selected app after window changes. Back is not intercepted; Home/Recents filtering and automatic relaunch are best-effort and Android/OEM restrictions apply.
+- Feature 1 WebView now enables cookie persistence/third-party cookies and mixed-content compatibility, and app manifest permits HTTP cleartext for user-selected HTTP websites. Prefer HTTPS; HTTP is unencrypted.
+- App version updated to 1.1 (versionCode 2).
+
+Preserved:
+- Original vitRemote local HTTPS/PIN server and controller.
+- Original Admin local controller preview, kept in its own clearly labelled section.
+- Removed the misleading duplicate iframe from the AppPilot keyboard section; the Firebase keyboard is now clearly separate from the legacy preview.
+- Removed the Gradle daemon Java 25 pin so the project uses the Java 17 runtime explicitly installed by the GitHub Actions workflow.
+- Existing Firebase device/command/result structure and existing features.
+- Existing emergency Volume Up + Volume Down release for Feature 4.
+
+Not implemented or not verified in this source:
+- AppPilot cloud MediaProjection video viewer and video-linked pointer. The original local HTTPS/PIN preview remains separate; manual Firebase tap coordinates are not mapped to a cloud video frame. See `CLOUD-VIDEO-STATUS.md`.
+- Connection B as a separate cloud view-only WebRTC/TURN screen stream.
+- A full cross-device remote video + touch session over the public internet.
+- A true device-level kiosk test. Device Owner provisioning is not included.
+- Real-device verification on Android 10 and Android 15.
+- Successful Gradle/APK build. The local Gradle wrapper could not download Gradle 9.5.0 because this environment could not resolve services.gradle.org.
+
+Static checks performed for this package:
+- Admin JavaScript syntax check: PASS.
+- Original controller JavaScript syntax check: PASS.
+- Android XML parsing: PASS.
+- Firebase JSON configuration parsing and project/package consistency: PASS.
+- ZIP integrity: PASS before final packaging (final packaging checks are in the delivery notes).
+
+Do not uninstall the currently working APK until a replacement APK builds and the real-device regression tests pass.
+
+Follow-up ZIP repair pass (uploaded source ZIP, 11 December 2026):
+- Removed the duplicate AppPilot iframe that was labelled as a cloud live screen but actually opened the old local HTTPS controller.
+- Kept the Firebase keyboard as a separate AppPilot control and retained the original local HTTPS/PIN preview in its own section.
+- Added `CLOUD-VIDEO-STATUS.md` to state plainly that cloud MediaProjection video and video-linked pointer are still outstanding; manual Firebase tap coordinates are not video-mapped.
+- Removed `gradle/gradle-daemon-jvm.properties`, which pinned Java 25 despite CI installing Java 17.
+- Rechecked all 16 Android XML files, Firebase JSON, Admin JavaScript syntax, Admin DOM ID references, and separation of the old local preview from AppPilot keyboard: PASS.
+- Retried `./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleRelease`; build could not start because this environment cannot resolve `services.gradle.org` (`UnknownHostException`). No APK is claimed.
+
+Kiosk update: Device Owner Lock Task kiosk code and its command activity were removed. The ordinary AdminReceiver remains for the original screen-lock action only.

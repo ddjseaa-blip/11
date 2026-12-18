@@ -1,0 +1,19 @@
+Kita — earnings update notes (17 December 2026)
+
+This package is an incremental source update, not a release-certified build.
+
+Source changes:
+- Firebase presence: heartbeat write failures no longer poison the SDK connection-state flag; heartbeat publishing waits until the server-side onDisconnect handler is registered. Admin status includes ONLINE / RECONNECTING / OFFLINE based on heartbeat age.
+- Versioned config: applied revision is synchronously persisted before APPLIED acknowledgement.
+- Commands: a local execution marker without a durable cloud result is no longer converted to a false SUCCESS; the command is suppressed with an unknown-outcome failure message to avoid blind duplicate execution.
+- Feature 7: website load and main-frame failure results are added to history; duplicate-trigger cooldown persists across process restarts.
+- WebRTC: offer processing is serialized in Admin; offer epochs invalidate stale asynchronous work; Android and Admin filter candidates by active offer/session and ICE ufrag; duplicate answer application is guarded; TURN supports multiple URLs.
+- Docs: Feature 7, WebRTC, TURN, Admin and verification notes updated.
+
+Known limitations:
+- Full offline synchronization and strict transactional command claiming are not complete or proven.
+- Feature 7 currently supports one trigger type per task; multiple trigger-condition groups and physical-device testing remain outstanding.
+- TURN service/credentials are operator-provided; relay connectivity is not tested.
+- No successful Gradle build or APK is available because Gradle 9.5.0 could not be downloaded in this environment.
+
+See IMPLEMENTATION-AND-VERIFICATION-STATUS-2026-12-17.md and BUILD-VERIFICATION-2026-12-17.txt for detailed evidence and release gates.

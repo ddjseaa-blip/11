@@ -1,0 +1,15 @@
+Kita Build 6 - focused Node Preview and Cloud Admin control update
+
+Included:
+- Feature 6 A11Y_TREE can inspect the active accessibility window, including supported Android system windows, without requiring the selected app package to match.
+- Node preview reports the active window package, system-window marker, node labels (editable values are intentionally omitted), class, view ID, bounds, click/long-click/scroll/enabled/focused/selected/checkable metadata, and action IDs.
+- Traversal limit increased to 500 nodes / depth 24, subject to Android's own accessibility exposure.
+- Android system permission windows are preview-only. Feature 6 tap/long-press/scroll commands are not executed against Android system consent UI. Approve or cancel MediaProjection directly on the device.
+- Admin Cloud MediaProjection Start and Stop commands added. Start opens Android's native consent screen on the selected device; the device user must approve it. Stop requests the cloud capture service to stop.
+
+Not included / not verified:
+- The supplied 237 KB source archive contains no Feature 7 implementation or "Kita 1" text, so there was no existing Feature 7 heading to remove or Feature 7 source to update.
+- Multi-admin concurrent WebRTC sessions are not implemented. The current source uses one shared offer/answer path per device; concurrent Admin peers need a per-admin session redesign.
+- Cloud video connectivity is not fully repaired: the existing WebRTC configuration only has a public STUN server and no TURN relay. TURN requires a properly provisioned relay service and credentials.
+- Boot auto-start of MediaProjection is not possible without fresh Android user consent after reboot. The Accessibility service may be restarted by Android, but screen capture must be approved again.
+- Android Gradle compilation could not run because the Gradle distribution download failed (network/DNS unavailable in this environment). XML parsing and inline JavaScript syntax checks passed. No APK/device test was performed.

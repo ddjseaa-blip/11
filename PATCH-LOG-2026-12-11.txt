@@ -1,0 +1,11 @@
+vitRemote source ZIP repair log — 11 December 2026
+
+1. Inspected the user-uploaded vitRemote-full-update-upgrade-fixed-2026-12-11-1.zip archive. The ZIP passed its initial integrity test.
+2. Admin correction: removed the duplicate iframe from the AppPilot live-screen/keyboard section because it connected to the legacy local HTTPS controller, not a cloud MediaProjection stream. Kept the Firebase keyboard controls and the original local HTTPS/PIN preview as a separate legacy section.
+3. Clarified that manual Firebase tap coordinates are not yet derived from a cloud video frame.
+4. Removed the Gradle daemon JVM criteria file that pinned Java 25 while CI explicitly installs Java 17.
+5. Added CLOUD-VIDEO-STATUS.md and updated DELIVERY-STATUS.txt and FULL-UPDATE-PLAN.md.
+6. Static checks passed: Admin JavaScript syntax, literal Admin DOM references, all Android XML parsing, Firebase config JSON parsing, and preview separation.
+7. APK build remains unverified: Gradle 9.5.0 download failed with UnknownHostException for services.gradle.org. Run the GitHub Actions workflow to build debug and release APKs.
+
+Not included in this repair: the cloud WebRTC/Firebase video transport, cloud video decoder/viewer, video-linked pointer overlay, and automatic coordinate mapping from the video frame. Do not describe those as implemented.
